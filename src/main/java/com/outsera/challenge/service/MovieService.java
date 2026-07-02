@@ -3,6 +3,7 @@ package com.outsera.challenge.service;
 
 import com.outsera.challenge.domain.Movie;
 import com.outsera.challenge.dto.MovieRequest;
+import com.outsera.challenge.exception.DuplicateMovieException;
 import com.outsera.challenge.exception.MovieNotFoundException;
 import com.outsera.challenge.repository.MovieRepository;
 import org.springframework.stereotype.Service;
@@ -28,6 +29,10 @@ public class MovieService {
     }
 
     public Movie create(MovieRequest request) {
+        if (movieRepository.existsByTitleAndYear(request.title(), request.year())) {
+            throw new DuplicateMovieException(request.year(), request.title());
+        }
+
         Movie movie = new Movie(
                 request.year(),
                 request.title(),
