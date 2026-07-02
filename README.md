@@ -70,8 +70,11 @@ Os testes sobem o contexto completo da aplicação (`@SpringBootTest`), carregan
 
 ## Acessando o banco H2 manualmente (opcional, para debug)
 
-Com a aplicação em execução, acesse: http://localhost:8080/h2-console/l
+Com a aplicação em execução, acesse: http://localhost:8080/h2-console/
 
+## Acessando a documentação da api
+
+Com a aplicação em execução, acesse: http://localhost:8080/swagger-ui/index.html
 
 ## Testando a API manualmente (cURL)
 
