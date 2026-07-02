@@ -1,0 +1,46 @@
+year;title;studios;producers;winner
+1900;Old Disaster;Studio A;Producer Alpha;yes
+1999;Old Disaster 2;Studio A;Producer Alpha;yes
+2000;Modern Flop;Studio B;Producer Beta;yes
+2099;Modern Flop 2;Studio B;Producer Beta;yes
+2008;Quick One;Studio C;Producer Gamma;yes
+2009;Quick Two;Studio C;Producer Gamma;yes
+2018;Fast One;Studio D;Producer Delta;yes
+2019;Fast Two;Studio D;Producer Delta;yes
+1985;Triple A;Studio E;Producer Epsilon;yes
+1990;Triple B;Studio E;Producer Epsilon;yes
+2000;Triple C;Studio E;Producer Epsilon;yes
+1995;Duo Movie A;Studio F;Producer Zeta and Producer Eta;yes
+2002;Duo Movie B;Studio F;Producer Zeta, Producer Theta and Producer Eta;yes
+2010;Lonely Win;Studio G;Producer Iota;yes
+2011;Just Nominated;Studio H;Producer Kappa;no
+2015;Random Movie 0;Studio X;Laura Green;
+1980;Random Movie 1;Studio W;Carlos Souza;yes
+2014;Random Movie 2;Studio X;Julia Reed;
+1986;Random Movie 3;Studio Y;Carlos Souza;yes
+1986;Random Movie 4;Studio W;Tom Black;yes
+1985;Random Movie 5;Studio X;Anna White;
+2003;Random Movie 6;Studio W;Anna White;yes
+2017;Random Movie 7;Studio X;Peter Brown;
+2000;Random Movie 8;Studio Y;Tom Black;
+1992;Random Movie 9;Studio X;Peter Brown;
+1994;Random Movie 10;Studio Z;Peter Brown;
+1985;Random Movie 11;Studio X;Tom Black;yes
+2017;Random Movie 12;Studio Y;Carlos Souza;
+1988;Random Movie 13;Studio X;Anna White;yes
+2008;Random Movie 14;Studio X;Laura Green;yes
+2017;Random Movie 15;Studio W;Carlos Souza;
+2024;Random Movie 16;Studio Z;Tom Black;
+2010;Random Movie 17;Studio Y;Carlos Souza;
+1993;Random Movie 18;Studio Y;Anna White;yes
+2021;Random Movie 19;Studio Z;Anna White;yes
+2010;Random Movie 20;Studio Z;Tom Black;
+2017;Random Movie 21;Studio X;Tom Black;yes
+2003;Random Movie 22;Studio W;Carlos Souza;yes
+1983;Random Movie 23;Studio Y;Maria Silva;yes
+2019;Random Movie 24;Studio Y;Anna White;yes
+2010;Random Movie 25;Studio X;Laura Green;yes
+1988;Random Movie 26;Studio Z;Carlos Souza;
+2020;Random Movie 27;Studio Y;Carlos Souza;
+1992;Random Movie 28;Studio X;Tom Black;
+1996;Random Movie 29;Studio Y;Carlos Souza;
