@@ -4,6 +4,7 @@ package com.outsera.challenge.integracao;
 import com.outsera.challenge.domain.Movie;
 import com.outsera.challenge.dto.MovieRequest;
 import com.outsera.challenge.repository.MovieRepository;
+import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -133,7 +134,7 @@ class MovieControllerIntegrationTest {
                 .andExpect(jsonPath("$.winner", is(true)));
 
         Movie updated = movieRepository.findById(saved.getId()).orElseThrow();
-        org.assertj.core.api.Assertions.assertThat(updated.getWinner()).isTrue();
+        Assertions.assertThat(updated.getWinner()).isTrue();
     }
 
     @Test
