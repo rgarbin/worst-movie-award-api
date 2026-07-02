@@ -24,6 +24,7 @@ public class MovieCsvLoader implements ApplicationRunner {
     private static final int EXPECTED_COLUMNS = 5;
     private static final int MIN_VALID_YEAR = 1900;
     private static final int MAX_VALID_YEAR = 2100;
+    private static final int BATCH_SIZE = 100;
     private static final Logger log = LoggerFactory.getLogger(MovieCsvLoader.class);
 
     private final MovieRepository movieRepository;
@@ -38,7 +39,8 @@ public class MovieCsvLoader implements ApplicationRunner {
     @Override
     public void run(ApplicationArguments args) throws IOException {
         var resource = new ClassPathResource(csvFileName);
-        List<Movie> movies = new ArrayList<>();
+        List<Movie> batch = new ArrayList<>(BATCH_SIZE);
+        int loaded = 0;
         int skipped = 0;
 
         try (var reader = new BufferedReader(
@@ -49,17 +51,26 @@ public class MovieCsvLoader implements ApplicationRunner {
             while ((line = reader.readLine()) != null) {
                 Optional<Movie> movie = parseLine(line);
                 if (movie.isPresent()) {
-                    movies.add(movie.get());
+                    batch.add(movie.get());
                 } else {
                     skipped++;
                     log.warn("Skipped malformed CSV line: {}", line);
                 }
+
+                if (batch.size() == BATCH_SIZE) {
+                    movieRepository.saveAll(batch);
+                    loaded += batch.size();
+                    batch.clear();
+                }
             }
         }
 
-        movieRepository.saveAll(movies);
+        if (!batch.isEmpty()) {
+            movieRepository.saveAll(batch);
+            loaded += batch.size();
+        }
 
-        log.info("CSV load finished: {} movies loaded, {} lines skipped", movies.size(), skipped);
+        log.info("CSV load finished: {} movies loaded, {} lines skipped", loaded, skipped);
     }
 
     private Optional<Movie> parseLine(String line) {

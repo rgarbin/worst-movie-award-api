@@ -24,6 +24,16 @@ public class ApiExceptionHandler {
         ));
     }
 
+    @ExceptionHandler(DuplicateMovieException.class)
+    public ResponseEntity<Map<String, Object>> handleDuplicate(DuplicateMovieException ex) {
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(Map.of(
+                "timestamp", Instant.now().toString(),
+                "status", HttpStatus.CONFLICT.value(),
+                "error", "Conflict",
+                "message", ex.getMessage()
+        ));
+    }
+
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<Map<String, Object>> handleValidation(MethodArgumentNotValidException ex) {
         Map<String, String> fieldErrors = ex.getBindingResult().getFieldErrors().stream()
