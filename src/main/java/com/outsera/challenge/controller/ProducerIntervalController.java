@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/movies/producers")
+@RequestMapping("api/v1/movies/producers")
 public class ProducerIntervalController {
 
     private final ProducerIntervalService service;
